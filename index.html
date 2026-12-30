@@ -416,6 +416,27 @@
             text-decoration: underline;
         }
 
+        /* --- Order Links Modal --- */
+        .order-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            overflow-y: auto;
+            padding-top: 3px;
+        }
+
+        .order-grid .modal-btn {
+            min-height: 64px;
+            padding: 8px;
+            font-size: 0.9rem;
+            line-height: 1.3;
+        }
+
+        .order-grid .modal-btn.no-link {
+            opacity: 0.45;
+            pointer-events: none;
+        }
+
     </style>
 </head>
 <body>
@@ -465,6 +486,14 @@
                 </div>
             </a>
             
+            <a href="#" onclick="openOrderModal(); return false;" class="card-feature filter-item" data-name="สั่งของ สั่งสินค้า ลิงค์สั่งของ ลิงก์ order">
+                <div class="feature-icon">🛒</div>
+                <div class="feature-content">
+                    <h3>สั่งของ</h3>
+                    <p>รวมลิงก์สั่งของทั้งหมด</p>
+                </div>
+            </a>
+
             <a href="https://docs.google.com/spreadsheets/d/1SYpmidff61xvh6DKIZlB0EGCldptiZpzdE27iJ0h7Xw/edit?usp=sharing" class="card-feature filter-item" data-name="แจ้งปรับสต็อก stock">
                 <div class="feature-icon">📦</div>
                 <div class="feature-content">
@@ -671,6 +700,18 @@
         </div>
     </div>
 
+    <!-- Modal: ลิงก์สั่งของ -->
+    <div class="modal-overlay" id="orderModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>🛒 สั่งของ</h2>
+                <p>เลือกรายการที่ต้องการ</p>
+            </div>
+            <div class="order-grid" id="orderGrid"></div>
+            <button class="close-btn" onclick="closeOrderModal()">ยกเลิก</button>
+        </div>
+    </div>
+
     <!-- REMOVED AI CHAT MODAL -->
 
     <script>
@@ -727,9 +768,31 @@
             }
         }
 
+        // ===== ลิงก์สั่งของ: แก้ชื่อและใส่ลิงก์ระหว่าง "" ของ url (ถ้าว่างไว้ ปุ่มจะเป็นสีจางและกดไม่ได้) =====
+        const orderLinks = [
+            { name: "รายการ 1", url: "" },
+            { name: "รายการ 2", url: "" },
+            { name: "รายการ 3", url: "" },
+            { name: "รายการ 4", url: "" },
+            { name: "รายการ 5", url: "" },
+            { name: "รายการ 6", url: "" },
+            { name: "รายการ 7", url: "" },
+            { name: "รายการ 8", url: "" },
+            { name: "รายการ 9", url: "" }
+        ];
+
+        document.getElementById('orderGrid').innerHTML = orderLinks.map(l => l.url
+            ? `<a href="${l.url}" class="modal-btn" target="_blank" rel="noopener">${l.name}</a>`
+            : `<span class="modal-btn no-link">${l.name}</span>`
+        ).join('');
+
+        function openOrderModal() { document.getElementById('orderModal').classList.add('active'); }
+        function closeOrderModal() { document.getElementById('orderModal').classList.remove('active'); }
+
         // Close modal when clicking outside
         window.onclick = function(event) {
             if (event.target == document.getElementById('kpiModal')) closeKPIModal();
+            if (event.target == document.getElementById('orderModal')) closeOrderModal();
         }
 
     </script>
